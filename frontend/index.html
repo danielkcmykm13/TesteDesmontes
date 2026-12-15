@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inteligência Digital — Desmontes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">DETRAN-SP · INTELIGÊNCIA FISCALIZATÓRIA</p>
+      <h1>Monitoramento de desmontes</h1>
+      <p class="sub">Dados consultados no Databricks e publicados pelo GitHub Actions.</p>
+    </div>
+    <button id="refreshBtn">Atualizar visualização</button>
+  </header>
+
+  <main>
+    <section class="stats">
+      <article><span>Registros carregados</span><strong id="total">—</strong></article>
+      <article><span>Última atualização dos dados</span><strong id="updated">—</strong></article>
+      <article><span>Fonte</span><strong>Databricks</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Pesquisar nome, CNPJ, endereço ou município">
+        <select id="classification">
+          <option value="">Todas as classificações</option>
+        </select>
+      </div>
+      <div id="status" class="status">Carregando dados…</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Agente / Razão social</th><th>CNPJ</th><th>Município</th>
+            <th>Nome no Google</th><th>Categoria Google</th>
+            <th>Nota</th><th>Pontuação</th><th>Classificação</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="foot"><span id="count"></span><span>Atualização automática da página: a cada 5 minutos</span></div>
+    </section>
+    <section id="detail" class="panel detail hidden"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
